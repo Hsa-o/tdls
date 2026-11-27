@@ -128,3 +128,15 @@ header h1 {
 .lista-tarefas h2 {
     margin-bottom: 20px;
 }
+
+.lista-tarefas ul {
+    list-style: none;
+}
+
+.lista-tarefas li {
+    background-color: #f4f5f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+

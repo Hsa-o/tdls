@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Minha To-Do List</h1>
+    <h1>Lista de coisas</h1>
 
     <div class="container">
 
@@ -57,22 +57,22 @@
 
             <section class="nova-tarefa">
 
-                <h2>Adicionar tarefa</h2>
-
                 <input
-                    type="text"
-                    placeholder="O que você precisa fazer?"
+                type="text"
+                id="entradaTarefa"
+                placeholder="O que você precisa fazer?"
                 >
 
-                <button>Adicionar</button>
+            <button id="botaoAdicionar">Adicionar</button>
 
             </section>
+
 
             <section class="lista-tarefas">
 
                 <h2>Minha lista</h2>
 
-                <p>Nenhuma tarefa cadastrada.</p>
+                <ul id="listaTarefas"></ul>
 
             </section>
 
