@@ -6,7 +6,24 @@ function adicionarTarefa(descricao) {
         return false;
     }
 
-    tarefas.push(descricao);
+    const tarefa = {
+        descricao: descricao,
+        concluida: false
+    };
+
+    tarefas.push(tarefa);
 
     return true;
+}
+
+function concluirTarefa(indice) {
+
+    tarefas[indice].concluida = !tarefas[indice].concluida;
+
+}
+
+function excluirTarefa(indice) {
+
+    tarefas.splice(indice, 1);
+
 }

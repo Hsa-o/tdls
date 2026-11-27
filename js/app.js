@@ -1,19 +1,56 @@
-
-// Acessando os elementos do HTML
 const entradaTarefa = document.getElementById("entradaTarefa");
 const botaoAdicionar = document.getElementById("botaoAdicionar");
 const listaTarefas = document.getElementById("listaTarefas");
 
-// Função para mostrar as tarefas na tela
 function atualizarLista() {
 
     listaTarefas.innerHTML = "";
 
-    tarefas.forEach(function(tarefa) {
+    tarefas.forEach(function(tarefa, indice) {
 
         const item = document.createElement("li");
 
-        item.textContent = tarefa;
+        const texto = document.createElement("span");
+
+        texto.textContent = tarefa.descricao;
+
+        // Checkbox para concluir
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = tarefa.concluida;
+
+        checkbox.addEventListener("change", function() {
+
+            concluirTarefa(indice);
+
+            atualizarLista();
+
+        });
+
+        // Botão para excluir
+        const botaoExcluir = document.createElement("button");
+
+        botaoExcluir.textContent = "Excluir";
+
+        botaoExcluir.addEventListener("click", function() {
+
+            excluirTarefa(indice);
+
+            atualizarLista();
+
+        });
+
+        // Aplicando estilo quando concluída
+        if (tarefa.concluida) {
+
+            texto.style.textDecoration = "line-through";
+
+        }
+
+        item.appendChild(checkbox);
+        item.appendChild(texto);
+        item.appendChild(botaoExcluir);
 
         listaTarefas.appendChild(item);
 
@@ -21,7 +58,7 @@ function atualizarLista() {
 
 }
 
-// Evento do botão
+// Cadastro de tarefas
 botaoAdicionar.addEventListener("click", function() {
 
     const descricao = entradaTarefa.value;
