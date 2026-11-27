@@ -1,6 +1,6 @@
 let tarefas = [];
 
-function adicionarTarefa(descricao, prioridade) {
+function adicionarTarefa(descricao, prioridade, categoria) {
 
     if (descricao.trim() === "") {
         return false;
@@ -9,10 +9,9 @@ function adicionarTarefa(descricao, prioridade) {
     const tarefa = {
 
         descricao: descricao,
-
         concluida: false,
-
-        prioridade: prioridade
+        prioridade: prioridade,
+        categoria: categoria
 
     };
 

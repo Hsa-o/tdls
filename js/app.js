@@ -2,6 +2,7 @@ const entradaTarefa = document.getElementById("entradaTarefa");
 const botaoAdicionar = document.getElementById("botaoAdicionar");
 const listaTarefas = document.getElementById("listaTarefas");
 const prioridadeTarefa = document.getElementById("prioridadeTarefa");
+const categoriaTarefa = document.getElementById("categoriaTarefa");
 
 function atualizarLista() {
 
@@ -30,6 +31,19 @@ function atualizarLista() {
         prioridade.textContent = nomesPrioridade[tarefa.prioridade];
 
         texto.className = "descricao-tarefa";
+
+        const categoria = document.createElement("span");
+
+        categoria.className = `categoria categoria-${tarefa.categoria}`;
+
+        const nomesCategoria = {
+            geral: "Geral",
+            estudos: "Estudos",
+            projetos: "Projetos",
+            pessoal: "Pessoal"
+        };
+
+        categoria.textContent = nomesCategoria[tarefa.categoria];
 
         // Checkbox para concluir
         const checkbox = document.createElement("input");
@@ -68,6 +82,7 @@ function atualizarLista() {
         item.appendChild(checkbox);
         item.appendChild(texto);
         item.appendChild(prioridade);
+        item.appendChild(categoria);
         item.appendChild(botaoExcluir);
 
         listaTarefas.appendChild(item);
@@ -83,7 +98,9 @@ botaoAdicionar.addEventListener("click", function() {
 
     const prioridade = prioridadeTarefa.value;
 
-    const sucesso = adicionarTarefa(descricao, prioridade);
+    const categoria = categoriaTarefa.value;
+
+    const sucesso = adicionarTarefa(descricao, prioridade, categoria);
 
     if (sucesso) {
 

@@ -57,7 +57,6 @@
 
             
             <section class="nova-tarefa">
-
                 <h2>Adicionar tarefa</h2>
 
                 <input
@@ -67,17 +66,19 @@
                 >
 
                 <select id="prioridadeTarefa">
+                    <option value="alta">Alta prioridade</option>
+                    <option value="media" selected>Média prioridade</option>
+                    <option value="baixa">Baixa prioridade</option>
+                </select>
 
-                    <option value="alta">Prioridade Alta</option>
-
-                    <option value="media" selected>Prioridade Média</option>
-
-                    <option value="baixa">Prioridade Baixa</option>
-
+                <select id="categoriaTarefa">
+                    <option value="geral" selected>Geral</option>
+                    <option value="estudos">Estudos</option>
+                    <option value="projetos">Projetos</option>
+                    <option value="pessoal">Pessoal</option>
                 </select>
 
                 <button id="botaoAdicionar">Adicionar</button>
-
             </section>
 
 

@@ -212,4 +212,32 @@ header h1 {
     background-color: #c0392b;
 }
 
+/* Aparência das categorias */
+.categoria {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.categoria-geral {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.categoria-estudos {
+    background-color: #1e3a8a;
+    color: #bfdbfe;
+}
+
+.categoria-projetos {
+    background-color: #581c87;
+    color: #e9d5ff;
+}
+
+.categoria-pessoal {
+    background-color: #14532d;
+    color: #bbf7d0;
+}
 
