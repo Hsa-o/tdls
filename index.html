@@ -10,9 +10,8 @@
 <body>
     <h1>Minha To-Do List</h1>
 
-        <div class="container">
+    <div class="container">
 
-        <!-- Menu lateral -->
         <aside class="sidebar">
 
             <h2>Meu Organizador</h2>
@@ -29,6 +28,57 @@
             </nav>
 
         </aside>
+
+        <main class="content">
+
+            <header>
+                <h1>Minhas tarefas</h1>
+                <p>Organize seu dia e mantenha o foco.</p>
+            </header>
+
+            <section class="resumo">
+
+                <div class="card">
+                    <h3>Total de tarefas</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Concluídas</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Pendentes</h3>
+                    <p>0</p>
+                </div>
+
+            </section>
+
+            <section class="nova-tarefa">
+
+                <h2>Adicionar tarefa</h2>
+
+                <input
+                    type="text"
+                    placeholder="O que você precisa fazer?"
+                >
+
+                <button>Adicionar</button>
+
+            </section>
+
+            <section class="lista-tarefas">
+
+                <h2>Minha lista</h2>
+
+                <p>Nenhuma tarefa cadastrada.</p>
+
+            </section>
+
+        </main>
+
+    </div>
 
     <script src="js/armazenamento.js"></script>
     <script src="js/tarefas.js"></script>
