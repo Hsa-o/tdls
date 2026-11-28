@@ -17,6 +17,7 @@ function adicionarTarefa(descricao, prioridade, categoria, prazo) {
     };
 
     tarefas.push(tarefa);
+    salvarTarefas();
 
     return true;
 }
@@ -24,12 +25,14 @@ function adicionarTarefa(descricao, prioridade, categoria, prazo) {
 function concluirTarefa(indice) {
 
     tarefas[indice].concluida = !tarefas[indice].concluida;
+    salvarTarefas();
 
 }
 
 function excluirTarefa(indice) {
 
     tarefas.splice(indice, 1);
+    salvarTarefas();
 
 }
 

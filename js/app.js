@@ -4,10 +4,30 @@ const listaTarefas = document.getElementById("listaTarefas");
 const prioridadeTarefa = document.getElementById("prioridadeTarefa");
 const categoriaTarefa = document.getElementById("categoriaTarefa");
 const prazoTarefa = document.getElementById("prazoTarefa");
+const totalTarefas = document.getElementById("totalTarefas");
+const tarefasConcluidas = document.getElementById("tarefasConcluidas");
+const tarefasPendentes = document.getElementById("tarefasPendentes");
+
+function atualizarResumo() {
+
+    const total = tarefas.length;
+
+    const concluidas = tarefas.filter(function(tarefa) {
+        return tarefa.concluida;
+    }).length;
+
+    const pendentes = total - concluidas;
+
+    totalTarefas.textContent = total;
+    tarefasConcluidas.textContent = concluidas;
+    tarefasPendentes.textContent = pendentes;
+
+}
 
 function atualizarLista() {
 
     listaTarefas.innerHTML = "";
+    atualizarResumo();
 
     ordenarTarefas();
 
@@ -136,5 +156,8 @@ botaoAdicionar.addEventListener("click", function() {
     }
 
 });
+
+carregarTarefas();
+atualizarLista();
 
 
