@@ -7,6 +7,8 @@ const prazoTarefa = document.getElementById("prazoTarefa");
 const totalTarefas = document.getElementById("totalTarefas");
 const tarefasConcluidas = document.getElementById("tarefasConcluidas");
 const tarefasPendentes = document.getElementById("tarefasPendentes");
+const botoesNavegacao = document.querySelectorAll(".navegacao");
+let filtroSelecionado = "todas";
 
 function atualizarResumo() {
 
@@ -31,9 +33,34 @@ function atualizarLista() {
 
     ordenarTarefas();
 
-    tarefas.forEach(function(tarefa, indice) {
+   const tarefasFiltradas = tarefas
+    .map(function(tarefa, indice) {
+        return {
+            tarefa: tarefa,
+            indiceOriginal: indice
+        };
+    })
+    .filter(function(item) {
 
-        const item = document.createElement("li");
+        if (filtroSelecionado === "todas") {
+            return true;
+        }
+
+        if (filtroSelecionado === "concluidas") {
+            return item.tarefa.concluida;
+        }
+
+        return item.tarefa.categoria === filtroSelecionado;
+
+    });
+
+    tarefasFiltradas.forEach(function(item) {
+
+        const tarefa = item.tarefa;
+        const indice = item.indiceOriginal;
+
+        const elementoLista = document.createElement("li");
+
 
         const texto = document.createElement("span");
 
@@ -116,14 +143,14 @@ function atualizarLista() {
 
         }
 
-        item.appendChild(checkbox);
-        item.appendChild(texto);
-        item.appendChild(prioridade);
-        item.appendChild(categoria);
-        item.appendChild(prazo);
-        item.appendChild(botaoExcluir);
+        elementoLista.appendChild(checkbox);
+        elementoLista.appendChild(texto);
+        elementoLista.appendChild(prioridade);
+        elementoLista.appendChild(categoria);
+        elementoLista.appendChild(prazo);
+        elementoLista.appendChild(botaoExcluir);
 
-        listaTarefas.appendChild(item);
+        listaTarefas.appendChild(elementoLista);
 
     });
 
@@ -159,5 +186,23 @@ botaoAdicionar.addEventListener("click", function() {
 
 carregarTarefas();
 atualizarLista();
+
+botoesNavegacao.forEach(function(botao) {
+
+    botao.addEventListener("click", function() {
+
+        filtroSelecionado = botao.dataset.filtro;
+
+        botoesNavegacao.forEach(function(botao) {
+            botao.classList.remove("ativo");
+        });
+
+        botao.classList.add("ativo");
+
+        atualizarLista();
+
+    });
+
+});
 
 

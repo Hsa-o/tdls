@@ -38,14 +38,32 @@ body {
 }
 
 .sidebar li {
-    padding: 14px 10px;
+    list-style: none;
     margin-bottom: 8px;
-    border-radius: 8px;
-    cursor: pointer;
 }
 
-.sidebar li:hover {
+.navegacao {
+    display: block;
+    width: 100%;
+    padding: 14px 12px;
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.navegacao:hover {
     background-color: #334155;
+    color: white;
+}
+
+.navegacao.ativo {
+    background-color: #6256d9;
+    color: white;
 }
 
 /* Conteúdo principal */
@@ -255,4 +273,3 @@ header h1 {
     cursor: pointer;
     filter: invert(1);
 }
-
