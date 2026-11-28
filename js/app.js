@@ -3,6 +3,7 @@ const botaoAdicionar = document.getElementById("botaoAdicionar");
 const listaTarefas = document.getElementById("listaTarefas");
 const prioridadeTarefa = document.getElementById("prioridadeTarefa");
 const categoriaTarefa = document.getElementById("categoriaTarefa");
+const prazoTarefa = document.getElementById("prazoTarefa");
 
 function atualizarLista() {
 
@@ -45,6 +46,22 @@ function atualizarLista() {
 
         categoria.textContent = nomesCategoria[tarefa.categoria];
 
+        const prazo = document.createElement("span");
+
+        if (tarefa.prazo !== "") {
+
+            const data = new Date(tarefa.prazo + "T12:00:00");
+
+            const dataFormatada = data.toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+            prazo.textContent = `Até ${dataFormatada}`;
+            prazo.className = "prazo-tarefa";
+        }
+
         // Checkbox para concluir
         const checkbox = document.createElement("input");
 
@@ -83,6 +100,7 @@ function atualizarLista() {
         item.appendChild(texto);
         item.appendChild(prioridade);
         item.appendChild(categoria);
+        item.appendChild(prazo);
         item.appendChild(botaoExcluir);
 
         listaTarefas.appendChild(item);
@@ -100,13 +118,16 @@ botaoAdicionar.addEventListener("click", function() {
 
     const categoria = categoriaTarefa.value;
 
-    const sucesso = adicionarTarefa(descricao, prioridade, categoria);
+    const prazo = prazoTarefa.value;
+
+    const sucesso = adicionarTarefa(descricao, prioridade, categoria, prazo);
 
     if (sucesso) {
 
         atualizarLista();
 
         entradaTarefa.value = "";
+        prazoTarefa.value = "";
 
     } else {
 
