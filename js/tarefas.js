@@ -49,10 +49,14 @@ function restaurarTarefaConcluida(indice) {
 }
 
 function excluirTarefa(indice) {
+    const tarefa = tarefas[indice];
 
+    tarefa.dataExclusao = new Date().toISOString();
+
+    tarefasExcluidas.push(tarefa);
     tarefas.splice(indice, 1);
-    salvarTarefas();
 
+    salvarTarefas();
 }
 
 
@@ -72,3 +76,61 @@ function ordenarTarefas() {
 
 }
 
+function limparTarefasConcluidas() {
+    const agora = new Date();
+
+    tarefasConcluidas = tarefasConcluidas.filter(function(tarefa) {
+        const dataConclusao = new Date(tarefa.dataConclusao);
+        const diferenca = agora - dataConclusao;
+
+        const trintaDias = 30 * 24 * 60 * 60 * 1000;
+
+        return diferenca < trintaDias;
+    });
+
+    salvarTarefas();
+}
+
+function limparTarefasExcluidas() {
+    const agora = new Date();
+
+    tarefasExcluidas = tarefasExcluidas.filter(function(tarefa) {
+        const dataExclusao = new Date(tarefa.dataExclusao);
+        const diferenca = agora - dataExclusao;
+
+        const tresDias = 3 * 24 * 60 * 60 * 1000;
+
+        return diferenca < tresDias;
+    });
+
+    salvarTarefas();
+}
+
+function restaurarTarefaExcluida(indice) {
+    const tarefa = tarefasExcluidas[indice];
+
+    delete tarefa.dataExclusao;
+
+    tarefas.push(tarefa);
+    tarefasExcluidas.splice(indice, 1);
+
+    salvarTarefas();
+}
+
+function excluirTarefaConcluida(indice) {
+    const tarefa = tarefasConcluidas[indice];
+
+    tarefa.concluida = false;
+    delete tarefa.dataConclusao;
+    tarefa.dataExclusao = new Date().toISOString();
+
+    tarefasExcluidas.push(tarefa);
+    tarefasConcluidas.splice(indice, 1);
+
+    salvarTarefas();
+}
+
+function excluirPermanentemente(indice) {
+    tarefasExcluidas.splice(indice, 1);
+    salvarTarefas();
+}

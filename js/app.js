@@ -27,9 +27,15 @@ function atualizarLista() {
 
     ordenarTarefas();
 
-    const tarefasExibidas = filtroSelecionado === "concluidas"
-        ? tarefasConcluidas
-        : tarefas;
+    let tarefasExibidas;
+
+    if (filtroSelecionado === "concluidas") {
+        tarefasExibidas = tarefasConcluidas;
+    } else if (filtroSelecionado === "excluidas") {
+        tarefasExibidas = tarefasExcluidas;
+    } else {
+        tarefasExibidas = tarefas;
+    }
 
     const tarefasFiltradas = tarefasExibidas
         .map(function(tarefa, indice) {
@@ -38,13 +44,17 @@ function atualizarLista() {
                 indiceOriginal: indice
             };
         })
-        .filter(function(item) {
-            if (filtroSelecionado === "todas" || filtroSelecionado === "concluidas") {
-                return true;
-            }
+    .filter(function(item) {
+        if (
+            filtroSelecionado === "todas" ||
+            filtroSelecionado === "concluidas" ||
+            filtroSelecionado === "excluidas"
+        ) {
+            return true;
+        }
 
-            return item.tarefa.categoria === filtroSelecionado;
-        });
+        return item.tarefa.categoria === filtroSelecionado;
+    });
 
     tarefasFiltradas.forEach(function(item) {
 
@@ -127,11 +137,34 @@ function atualizarLista() {
         botaoExcluir.className = "botao-excluir";
 
         botaoExcluir.addEventListener("click", function() {
-
-            excluirTarefa(indice);
+            if (estaConcluida) {
+                excluirTarefaConcluida(indice);
+            } else {
+                excluirTarefa(indice);
+            }
 
             atualizarLista();
+        });
 
+        // Botão para restaurar
+        const botaoRestaurar = document.createElement("button");
+
+        botaoRestaurar.textContent = "Restaurar";
+        botaoRestaurar.className = "botao-restaurar";
+
+        botaoRestaurar.addEventListener("click", function() {
+            restaurarTarefaExcluida(indice);
+            atualizarLista();
+        });
+        
+        const botaoExcluirDefinitivamente = document.createElement("button");
+
+        botaoExcluirDefinitivamente.textContent = "Excluir definitivamente";
+        botaoExcluirDefinitivamente.className = "botao-excluir-definitivamente";
+
+        botaoExcluirDefinitivamente.addEventListener("click", function() {
+            excluirPermanentemente(indice);
+            atualizarLista();
         });
 
         // Aplicando estilo quando concluída
@@ -141,12 +174,19 @@ function atualizarLista() {
 
         }
 
-        elementoLista.appendChild(checkbox);
+        if (filtroSelecionado !== "excluidas") {
+            elementoLista.appendChild(checkbox);
+        }
         elementoLista.appendChild(texto);
         elementoLista.appendChild(prioridade);
         elementoLista.appendChild(categoria);
         elementoLista.appendChild(prazo);
-        elementoLista.appendChild(botaoExcluir);
+        if (filtroSelecionado === "excluidas") {
+            elementoLista.appendChild(botaoRestaurar);
+            elementoLista.appendChild(botaoExcluirDefinitivamente);
+        } else {
+            elementoLista.appendChild(botaoExcluir);
+        }
 
         listaTarefas.appendChild(elementoLista);
 
@@ -183,6 +223,8 @@ botaoAdicionar.addEventListener("click", function() {
 });
 
 carregarTarefas();
+limparTarefasConcluidas();
+limparTarefasExcluidas();
 atualizarLista();
 
 botoesNavegacao.forEach(function(botao) {

@@ -290,3 +290,45 @@ header h1 {
     background-color: #7f1d1d;
     color: white;
 }
+
+.botao-restaurar {
+    background-color: #166534;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-restaurar {
+    background-color: #166534;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.botao-excluir-definitivamente {
+    background-color: #991b1b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-excluir-definitivamente:hover {
+    background-color: #dc2626;
+}
+
+.lista-tarefas li button.botao-restaurar {
+    background-color: #166534;
+    color: white;
+}
+
+.lista-tarefas li button.botao-restaurar:hover {
+    background-color: #15803d;
+}
