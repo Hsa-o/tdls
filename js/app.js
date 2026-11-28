@@ -5,25 +5,19 @@ const prioridadeTarefa = document.getElementById("prioridadeTarefa");
 const categoriaTarefa = document.getElementById("categoriaTarefa");
 const prazoTarefa = document.getElementById("prazoTarefa");
 const totalTarefas = document.getElementById("totalTarefas");
-const tarefasConcluidas = document.getElementById("tarefasConcluidas");
+const contadorTarefasConcluidas = document.getElementById("tarefasConcluidas");
 const tarefasPendentes = document.getElementById("tarefasPendentes");
 const botoesNavegacao = document.querySelectorAll(".navegacao");
 let filtroSelecionado = "todas";
 
 function atualizarResumo() {
-
-    const total = tarefas.length;
-
-    const concluidas = tarefas.filter(function(tarefa) {
-        return tarefa.concluida;
-    }).length;
-
-    const pendentes = total - concluidas;
+    const total = tarefas.length + tarefasConcluidas.length;
+    const concluidas = tarefasConcluidas.length;
+    const pendentes = tarefas.length;
 
     totalTarefas.textContent = total;
-    tarefasConcluidas.textContent = concluidas;
+    contadorTarefasConcluidas.textContent = concluidas;
     tarefasPendentes.textContent = pendentes;
-
 }
 
 function atualizarLista() {
@@ -33,31 +27,32 @@ function atualizarLista() {
 
     ordenarTarefas();
 
-   const tarefasFiltradas = tarefas
-    .map(function(tarefa, indice) {
-        return {
-            tarefa: tarefa,
-            indiceOriginal: indice
-        };
-    })
-    .filter(function(item) {
+    const tarefasExibidas = filtroSelecionado === "concluidas"
+        ? tarefasConcluidas
+        : tarefas;
 
-        if (filtroSelecionado === "todas") {
-            return true;
-        }
+    const tarefasFiltradas = tarefasExibidas
+        .map(function(tarefa, indice) {
+            return {
+                tarefa: tarefa,
+                indiceOriginal: indice
+            };
+        })
+        .filter(function(item) {
+            if (filtroSelecionado === "todas" || filtroSelecionado === "concluidas") {
+                return true;
+            }
 
-        if (filtroSelecionado === "concluidas") {
-            return item.tarefa.concluida;
-        }
-
-        return item.tarefa.categoria === filtroSelecionado;
-
-    });
+            return item.tarefa.categoria === filtroSelecionado;
+        });
 
     tarefasFiltradas.forEach(function(item) {
 
         const tarefa = item.tarefa;
         const indice = item.indiceOriginal;
+
+        const estaConcluida = filtroSelecionado === "concluidas";
+        const arrayTarefas = estaConcluida ? tarefasConcluidas : tarefas;
 
         const elementoLista = document.createElement("li");
 
@@ -116,17 +111,20 @@ function atualizarLista() {
         checkbox.checked = tarefa.concluida;
 
         checkbox.addEventListener("change", function() {
-
-            concluirTarefa(indice);
+            if (estaConcluida) {
+                restaurarTarefaConcluida(indice);
+            } else {
+                concluirTarefa(indice);
+            }
 
             atualizarLista();
-
         });
 
         // Botão para excluir
         const botaoExcluir = document.createElement("button");
 
-        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.textContent = "X";
+        botaoExcluir.className = "botao-excluir";
 
         botaoExcluir.addEventListener("click", function() {
 

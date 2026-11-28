@@ -273,3 +273,20 @@ header h1 {
     cursor: pointer;
     filter: invert(1);
 }
+
+.botao-excluir {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.botao-excluir:hover {
+    background-color: #7f1d1d;
+    color: white;
+}

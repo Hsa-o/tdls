@@ -1,4 +1,6 @@
 let tarefas = [];
+let tarefasConcluidas = [];
+let tarefasExcluidas = [];
 
 function adicionarTarefa(descricao, prioridade, categoria, prazo) {
 
@@ -23,10 +25,27 @@ function adicionarTarefa(descricao, prioridade, categoria, prazo) {
 }
 
 function concluirTarefa(indice) {
+    const tarefa = tarefas[indice];
+    tarefa.concluida = true;
 
-    tarefas[indice].concluida = !tarefas[indice].concluida;
+    tarefa.dataConclusao = new Date().toISOString();
+
+    tarefasConcluidas.push(tarefa);
+    tarefas.splice(indice, 1);
+
     salvarTarefas();
+}
 
+function restaurarTarefaConcluida(indice) {
+    const tarefa = tarefasConcluidas[indice];
+
+    tarefa.concluida = false;
+    delete tarefa.dataConclusao;
+
+    tarefas.push(tarefa);
+    tarefasConcluidas.splice(indice, 1);
+
+    salvarTarefas();
 }
 
 function excluirTarefa(indice) {
