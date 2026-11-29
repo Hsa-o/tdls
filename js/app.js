@@ -20,8 +20,58 @@ const listaAtrasadas = document.getElementById("listaAtrasadas");
 const listaProximosPrazos = document.getElementById("listaProximosPrazos");
 const listaAltaPrioridade = document.getElementById("listaAltaPrioridade");
 const painelCategorias = document.getElementById("painelCategorias");
+const botaoMostrarCategoria = document.getElementById("botaoMostrarCategoria");
+const formNovaCategoria = document.getElementById("formNovaCategoria");
+const nomeNovaCategoria = document.getElementById("nomeNovaCategoria");
+const corNovaCategoria = document.getElementById("corNovaCategoria");
+const botaoSalvarCategoria = document.getElementById("botaoSalvarCategoria");
+const botaoCancelarCategoria = document.getElementById("botaoCancelarCategoria");
 
 let filtroSelecionado = "inicio";
+
+botaoCancelarCategoria.addEventListener("click", function() {
+    formNovaCategoria.style.display = "none";
+    nomeNovaCategoria.value = "";
+});
+
+botaoSalvarCategoria.addEventListener("click", function() {
+
+    const nome = nomeNovaCategoria.value.trim();
+    const cor = corNovaCategoria.value;
+    const categoriaExistente = categorias.some(function(categoria) {
+        return categoria.nome.toLowerCase() === nome.toLowerCase();
+    });
+
+    if (categoriaExistente) {
+        alert("Essa categoria já existe!");
+        return;
+    }
+
+    if (nome === "") {
+        alert("Digite um nome para a categoria!");
+        return;
+    }
+
+    adicionarCategoria(nome, cor);
+    atualizarMenuCategorias();
+    atualizarSelectCategorias();
+
+    categoriaTarefa.value = nome;
+    nomeNovaCategoria.value = "";
+    formNovaCategoria.style.display = "none";
+
+});
+
+botaoMostrarCategoria.addEventListener("click", function() {
+
+    if (formNovaCategoria.style.display === "none") {
+        formNovaCategoria.style.display = "flex";
+    } else {
+        formNovaCategoria.style.display = "none";
+    }
+
+});
+
 
 // Abrir modal
 botaoNovaTarefa.addEventListener("click", function() {

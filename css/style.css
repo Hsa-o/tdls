@@ -473,3 +473,78 @@ header h1 {
 #botaoCancelar:hover {
     background-color: #64748b;
 }
+/* Formulário interno de nova categoria */
+.form-nova-categoria {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    margin-top: 8px;
+    background-color: #273449;
+    border: 1px solid #475569;
+    border-radius: 12px;
+}
+
+.form-nova-categoria h3 {
+    font-size: 17px;
+    color: #f1f5f9;
+}
+
+.form-nova-categoria p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: -8px;
+}
+
+.campo-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-categoria label {
+    font-size: 13px;
+    color: #cbd5e1;
+    font-weight: bold;
+}
+
+.campo-categoria input[type="text"] {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background-color: #334155;
+    color: #f1f5f9;
+}
+
+.campo-categoria input[type="color"] {
+    width: 100%;
+    height: 38px;
+    padding: 3px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background-color: #334155;
+    cursor: pointer;
+}
+
+.botoes-categoria {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.botoes-categoria button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+#botaoCancelarCategoria {
+    background-color: #475569;
+}
+
+#botaoSalvarCategoria {
+    background-color: #6256d9;
+}

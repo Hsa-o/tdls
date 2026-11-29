@@ -81,3 +81,27 @@ function atualizarSelectCategorias() {
         selectCategorias.appendChild(opcao);
     });
 }
+
+function atualizarListaGerenciarCategorias() {
+    const lista = document.getElementById("listaGerenciarCategorias");
+
+    lista.innerHTML = "";
+
+    categorias.forEach(function(categoria) {
+
+        const item = document.createElement("div");
+        item.classList.add("item-gerenciar-categoria");
+
+        const indicadorCor = document.createElement("span");
+        indicadorCor.classList.add("indicador-cor");
+        indicadorCor.style.backgroundColor = categoria.cor;
+
+        const nome = document.createElement("span");
+        nome.textContent = categoria.nome;
+
+        item.appendChild(indicadorCor);
+        item.appendChild(nome);
+
+        lista.appendChild(item);
+    });
+}

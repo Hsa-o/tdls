@@ -57,8 +57,12 @@
         </header>
 
         <section id="painelCategorias" style="display: none;">
+
             <h2>Gerenciar categorias</h2>
             <p>Crie, edite e organize suas categorias.</p>
+
+            <div id="listaGerenciarCategorias"></div>
+
         </section>
 
             <section class="resumo">
@@ -131,6 +135,45 @@
                     <label for="categoriaTarefa">Categoria</label>
                     <select id="categoriaTarefa">
                     </select>
+                    
+                    <button type="button" id="botaoMostrarCategoria">
+                        + Criar nova categoria
+                    </button>
+
+                    <div id="formNovaCategoria" class="form-nova-categoria">
+
+                        <h3>Nova categoria</h3>
+                        <p>Crie uma categoria para organizar suas tarefas.</p>
+
+                        <div class="campo-categoria">
+                            <label for="nomeNovaCategoria">Nome</label>
+                            <input
+                                type="text"
+                                id="nomeNovaCategoria"
+                                placeholder="Ex.: Faculdade"
+                            >
+                        </div>
+
+                        <div class="campo-categoria">
+                            <label for="corNovaCategoria">Cor de identificação</label>
+                            <input
+                                type="color"
+                                id="corNovaCategoria"
+                                value="#64748b"
+                            >
+                        </div>
+
+                        <div class="botoes-categoria">
+                            <button type="button" id="botaoCancelarCategoria">
+                                Cancelar
+                            </button>
+
+                            <button type="button" id="botaoSalvarCategoria">
+                                Salvar categoria
+                            </button>
+                        </div>
+
+                    </div>
 
                     <label for="prazoTarefa">Prazo</label>
                     <input type="date" id="prazoTarefa">
