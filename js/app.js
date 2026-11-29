@@ -19,6 +19,7 @@ const descricaoPagina = document.getElementById("descricaoPagina");
 const listaAtrasadas = document.getElementById("listaAtrasadas");
 const listaProximosPrazos = document.getElementById("listaProximosPrazos");
 const listaAltaPrioridade = document.getElementById("listaAltaPrioridade");
+const painelCategorias = document.getElementById("painelCategorias");
 
 let filtroSelecionado = "inicio";
 
@@ -143,32 +144,46 @@ function atualizarLista() {
     atualizarResumo();
 
     ordenarTarefas();
+
     const estaNoInicio = filtroSelecionado === "inicio";
-        const titulos = {
-        inicio: "Início",
-        todas: "Minhas tarefas",
-        concluidas: "Tarefas concluídas",
-        excluidas: "Lixeira",
-        geral: "Geral",
-        estudos: "Estudos",
-        projetos: "Projetos",
-        pessoal: "Pessoal"
+    const estaGerenciandoCategorias = filtroSelecionado === "gerenciar";
+    const titulos = {
+    inicio: "Início",
+    todas: "Minhas tarefas",
+    concluidas: "Tarefas concluídas",
+    excluidas: "Lixeira"
     };
+
+    const tituloCategoria = categorias.find(function(categoria) {
+        return categoria.nome.toLowerCase() === filtroSelecionado.toLowerCase();
+    });
+
+    if (tituloCategoria) {
+        titulos[filtroSelecionado] = tituloCategoria.nome;
+    }
 
     tituloPagina.textContent = titulos[filtroSelecionado];
 
     descricaoPagina.textContent = estaNoInicio
     ? "Acompanhe suas tarefas e organize seu dia."
     : "Organize suas atividades e mantenha o foco.";
-
+    
     painelInicio.style.display = estaNoInicio ? "block" : "none";
+
+    painelCategorias.style.display = estaGerenciandoCategorias ? "block" : "none";
+
     secaoResumo.style.display = estaNoInicio ? "flex" : "none";
-    secaoListaTarefas.style.display = estaNoInicio ? "none" : "block";
+
+    secaoListaTarefas.style.display =
+        estaNoInicio || estaGerenciandoCategorias ? "none" : "block";
 
     if (estaNoInicio) {
         atualizarTarefasAtrasadas();
         atualizarProximosPrazos();
         atualizarAltaPrioridade();
+        return;
+    }
+    if (estaGerenciandoCategorias) {
         return;
     }
 
@@ -198,7 +213,7 @@ function atualizarLista() {
             return true;
         }
 
-        return item.tarefa.categoria === filtroSelecionado;
+        return item.tarefa.categoria.toLowerCase() === filtroSelecionado.toLowerCase();
     });
 
     tarefasFiltradas.forEach(function(item) {
@@ -241,7 +256,7 @@ function atualizarLista() {
             pessoal: "Pessoal"
         };
 
-        categoria.textContent = nomesCategoria[tarefa.categoria];
+        categoria.textContent = tarefa.categoria;
 
         const prazo = document.createElement("span");
 
@@ -376,6 +391,7 @@ limparTarefasConcluidas();
 limparTarefasExcluidas();
 
 atualizarMenuCategorias();
+atualizarSelectCategorias();
 atualizarLista();
 
 botoesNavegacao.forEach(function(botao) {

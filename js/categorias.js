@@ -66,3 +66,18 @@ function atualizarMenuCategorias() {
         listaCategorias.appendChild(item);
     });
 }
+
+function atualizarSelectCategorias() {
+    const selectCategorias = document.getElementById("categoriaTarefa");
+
+    selectCategorias.innerHTML = "";
+
+    categorias.forEach(function(categoria) {
+        const opcao = document.createElement("option");
+
+        opcao.value = categoria.nome;
+        opcao.textContent = categoria.nome;
+
+        selectCategorias.appendChild(opcao);
+    });
+}
