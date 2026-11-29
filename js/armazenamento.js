@@ -21,11 +21,3 @@ function carregarTarefas() {
         tarefasExcluidas = JSON.parse(dadosExcluidas);
     }
 }
-
-function carregarTarefas() {
-    const dados = localStorage.getItem("tarefas");
-
-    if (dados) {
-        tarefas = JSON.parse(dados);
-    }
-}

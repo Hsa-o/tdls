@@ -83,10 +83,11 @@ function atualizarProximosPrazos() {
 
         return prazo >= hoje && prazo <= limite;
     });
+
     if (tarefasProximas.length === 0) {
         const item = document.createElement("li");
         item.textContent = "Nenhuma tarefa próxima do vencimento.";
-        listaAtrasadas.appendChild(item);
+        listaProximosPrazos.appendChild(item);
         return;
     }
 
@@ -112,7 +113,7 @@ function atualizarAltaPrioridade() {
     if (tarefasPrioritarias.length === 0) {
         const item = document.createElement("li");
         item.textContent = "Nenhuma tarefa prioritária";
-        listaAtrasadas.appendChild(item);
+        listaAltaPrioridade.appendChild(item);
         return;
     }
 
