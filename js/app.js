@@ -18,7 +18,7 @@ const listaAtrasadas = document.getElementById("listaAtrasadas");
 const listaProximosPrazos = document.getElementById("listaProximosPrazos");
 const listaAltaPrioridade = document.getElementById("listaAltaPrioridade");
 
-let filtroSelecionado = "todas";
+let filtroSelecionado = "inicio";
 
 function atualizarResumo() {
     const total = tarefas.length + tarefasConcluidas.length;
