@@ -233,7 +233,9 @@ function atualizarLista() {
         atualizarAltaPrioridade();
         return;
     }
+
     if (estaGerenciandoCategorias) {
+        atualizarListaGerenciarCategorias();
         return;
     }
 

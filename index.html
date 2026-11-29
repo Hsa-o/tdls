@@ -40,6 +40,13 @@
                     <li>
                         <button class="navegacao" data-filtro="excluidas">Lixeira</button>
                     </li>
+
+                    <li>
+                        <button class="navegacao" data-filtro="gerenciar">
+                            Gerenciar categorias
+                        </button>
+                    </li>
+
                     <li>
                         <button class="navegacao botao-acao" id="botaoNovaTarefa">
                             + Nova tarefa
@@ -62,6 +69,26 @@
             <p>Crie, edite e organize suas categorias.</p>
 
             <div id="listaGerenciarCategorias"></div>
+            <div id="modalEditarCategoria" class="modal">
+
+                <div class="modal-conteudo">
+
+                    <h2>Editar categoria</h2>
+
+                    <label for="nomeEditarCategoria">Nome</label>
+                    <input type="text" id="nomeEditarCategoria">
+
+                    <label for="corEditarCategoria">Cor</label>
+                    <input type="color" id="corEditarCategoria">
+
+                    <div class="modal-botoes">
+                        <button id="botaoCancelarEdicao">Cancelar</button>
+                        <button id="botaoSalvarEdicao">Salvar alterações</button>
+                    </div>
+
+                </div>
+
+            </div>
 
         </section>
 

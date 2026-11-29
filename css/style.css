@@ -548,3 +548,100 @@ header h1 {
 #botaoSalvarCategoria {
     background-color: #6256d9;
 }
+
+/* Lista de gerenciamento de categorias */
+#listaGerenciarCategorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+
+/* Cartões de gerenciamento de categorias */
+.item-gerenciar-categoria {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    color: #f1f5f9;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.item-gerenciar-categoria:hover {
+    border-color: #64748b;
+    transform: translateY(-2px);
+}
+
+.item-gerenciar-categoria > span:nth-child(2) {
+    font-weight: bold;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Indicador de cor */
+.indicador-cor {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+/* Área dos botões */
+.acoes-categoria {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+}
+
+.botao-editar-categoria,
+.botao-excluir-categoria {
+    flex: 1;
+    max-width: 110px;
+    padding: 9px 8px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.botao-editar-categoria {
+    background-color: #6256d9;
+}
+
+.botao-editar-categoria:hover {
+    background-color: #4940ad;
+}
+
+.botao-excluir-categoria {
+    background-color: #b91c1c;
+}
+
+.botao-excluir-categoria:hover {
+    background-color: #991b1b;
+}
+
+/* Botões do modal de edição de categoria */
+#botaoCancelarEdicao {
+    background-color: #475569;
+}
+
+#botaoCancelarEdicao:hover {
+    background-color: #64748b;
+}
+
+#botaoSalvarEdicao {
+    background-color: #6256d9;
+}
+
+#botaoSalvarEdicao:hover {
+    background-color: #4940ad;
+}

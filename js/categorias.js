@@ -1,3 +1,4 @@
+let categoriaEmEdicao = null;
 // Categorias cadastradas pelo usuário
 let categorias = [
     { id: 1, nome: "Geral", cor: "#64748b" },
@@ -20,21 +21,66 @@ function adicionarCategoria(nome, cor) {
 
 function excluirCategoria(id) {
 
-    categorias = categorias.filter(categoria => categoria.id !== id);
+    const categoria = categorias.find(function(categoria) {
+        return categoria.id === id;
+    });
+
+    if (!categoria) {
+        return false;
+    }
+
+    const nomeCategoria = categoria.nome;
+
+    const possuiTarefas = [tarefas, tarefasConcluidas, tarefasExcluidas]
+        .some(function(lista) {
+            return lista.some(function(tarefa) {
+                return tarefa.categoria === nomeCategoria;
+            });
+        });
+
+    if (possuiTarefas) {
+        alert("Não é possível excluir esta categoria, pois existem tarefas vinculadas a ela.");
+        return false;
+    }
+
+    categorias = categorias.filter(function(categoria) {
+        return categoria.id !== id;
+    });
+
     salvarTarefas();
 
+    return true;
 }
 
 function editarCategoria(id, novoNome, novaCor) {
 
-    const categoria = categorias.find(categoria => categoria.id === id);
+    const categoria = categorias.find(function(categoria) {
+        return categoria.id === id;
+    });
 
     if (categoria) {
+
+        const nomeAntigo = categoria.nome;
+
         categoria.nome = novoNome;
         categoria.cor = novaCor;
-    }
-    salvarTarefas();
 
+        // Atualiza as tarefas que utilizavam a categoria antiga
+        [tarefas, tarefasConcluidas, tarefasExcluidas].forEach(function(lista) {
+
+            lista.forEach(function(tarefa) {
+
+                if (tarefa.categoria === nomeAntigo) {
+                    tarefa.categoria = novoNome;
+                }
+
+            });
+
+        });
+
+    }
+
+    salvarTarefas();
 }
 
 function atualizarMenuCategorias() {
@@ -99,9 +145,93 @@ function atualizarListaGerenciarCategorias() {
         const nome = document.createElement("span");
         nome.textContent = categoria.nome;
 
+        const botaoEditar = document.createElement("button");
+        botaoEditar.textContent = "Editar";
+        botaoEditar.classList.add("botao-editar-categoria");
+        botaoEditar.addEventListener("click", function() {
+
+            categoriaEmEdicao = categoria.id;
+
+            document.getElementById("nomeEditarCategoria").value = categoria.nome;
+            document.getElementById("corEditarCategoria").value = categoria.cor;
+
+            document.getElementById("modalEditarCategoria").style.display = "flex";
+
+        });
+
+        const botaoExcluir = document.createElement("button");
+        botaoExcluir.textContent = "Excluir";
+        botaoExcluir.classList.add("botao-excluir-categoria");
+        botaoExcluir.addEventListener("click", function() {
+
+        const confirmar = confirm(
+            `Deseja realmente excluir a categoria "${categoria.nome}"?`
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+        const excluida = excluirCategoria(categoria.id);
+
+        if (excluida) {
+            atualizarMenuCategorias();
+            atualizarSelectCategorias();
+            atualizarListaGerenciarCategorias();
+        }
+
+        });
+
+        const acoes = document.createElement("div");
+        acoes.classList.add("acoes-categoria");
+
+        acoes.appendChild(botaoEditar);
+        acoes.appendChild(botaoExcluir);
+
         item.appendChild(indicadorCor);
         item.appendChild(nome);
+        item.appendChild(acoes);
 
         lista.appendChild(item);
     });
 }
+
+document.getElementById("botaoSalvarEdicao").addEventListener("click", function() {
+
+    const nome = document.getElementById("nomeEditarCategoria").value.trim();
+    const cor = document.getElementById("corEditarCategoria").value;
+
+    if (nome === "") {
+        alert("Digite um nome para a categoria!");
+        return;
+    }
+
+    const categoriaExistente = categorias.some(function(categoria) {
+        return categoria.id !== categoriaEmEdicao &&
+            categoria.nome.toLowerCase() === nome.toLowerCase();
+    });
+
+    if (categoriaExistente) {
+        alert("Essa categoria já existe!");
+        return;
+    }
+
+    editarCategoria(categoriaEmEdicao, nome, cor);
+
+    document.getElementById("modalEditarCategoria").style.display = "none";
+
+    atualizarMenuCategorias();
+    atualizarSelectCategorias();
+    atualizarListaGerenciarCategorias();
+
+    categoriaEmEdicao = null;
+
+});
+
+document.getElementById("botaoCancelarEdicao").addEventListener("click", function() {
+
+    document.getElementById("modalEditarCategoria").style.display = "none";
+
+    categoriaEmEdicao = null;
+
+});
