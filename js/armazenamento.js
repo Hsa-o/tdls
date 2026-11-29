@@ -1,13 +1,13 @@
 function salvarTarefas() {
-    localStorage.setItem("tarefas", JSON.stringify(tarefas));
-    localStorage.setItem("tarefasConcluidas", JSON.stringify(tarefasConcluidas));
-    localStorage.setItem("tarefasExcluidas", JSON.stringify(tarefasExcluidas));
+    localStorage.setItem("tdls_tarefas", JSON.stringify(tarefas));
+    localStorage.setItem("tdls_tarefasConcluidas", JSON.stringify(tarefasConcluidas));
+    localStorage.setItem("tdls_tarefasExcluidas", JSON.stringify(tarefasExcluidas));
 }
 
 function carregarTarefas() {
-    const dadosTarefas = localStorage.getItem("tarefas");
-    const dadosConcluidas = localStorage.getItem("tarefasConcluidas");
-    const dadosExcluidas = localStorage.getItem("tarefasExcluidas");
+    const dadosTarefas = localStorage.getItem("tdls_tarefas");
+    const dadosConcluidas = localStorage.getItem("tdls_tarefasConcluidas");
+    const dadosExcluidas = localStorage.getItem("tdls_tarefasExcluidas");
 
     if (dadosTarefas) {
         tarefas = JSON.parse(dadosTarefas);
