@@ -8,6 +8,16 @@ const totalTarefas = document.getElementById("totalTarefas");
 const contadorTarefasConcluidas = document.getElementById("tarefasConcluidas");
 const tarefasPendentes = document.getElementById("tarefasPendentes");
 const botoesNavegacao = document.querySelectorAll(".navegacao");
+const painelInicio = document.getElementById("painelInicio");
+const secaoResumo = document.querySelector(".resumo");
+const secaoNovaTarefa = document.querySelector(".nova-tarefa");
+const secaoListaTarefas = document.querySelector(".lista-tarefas");
+const tituloPagina = document.getElementById("tituloPagina");
+const descricaoPagina = document.getElementById("descricaoPagina");
+const listaAtrasadas = document.getElementById("listaAtrasadas");
+const listaProximosPrazos = document.getElementById("listaProximosPrazos");
+const listaAltaPrioridade = document.getElementById("listaAltaPrioridade");
+
 let filtroSelecionado = "todas";
 
 function atualizarResumo() {
@@ -20,12 +30,143 @@ function atualizarResumo() {
     tarefasPendentes.textContent = pendentes;
 }
 
+function atualizarTarefasAtrasadas() {
+    listaAtrasadas.innerHTML = "";
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const tarefasAtrasadas = tarefas.filter(function(tarefa) {
+        if (tarefa.prazo === "") {
+            return false;
+        }
+
+        const prazo = new Date(tarefa.prazo + "T00:00:00");
+
+        return prazo < hoje;
+    });
+
+    if (tarefasAtrasadas.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "Nenhuma tarefa atrasada.";
+        listaAtrasadas.appendChild(item);
+        return;
+    }
+
+    tarefasAtrasadas.forEach(function(tarefa) {
+        const item = document.createElement("li");
+
+        const dataFormatada = new Date(tarefa.prazo + "T00:00:00")
+            .toLocaleDateString("pt-BR");
+
+        item.textContent = `${tarefa.descricao} - Venceu em ${dataFormatada}`;
+
+        listaAtrasadas.appendChild(item);
+    });
+}
+
+function atualizarProximosPrazos() {
+    listaProximosPrazos.innerHTML = "";
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    const limite = new Date(hoje);
+    limite.setDate(limite.getDate() + 3);
+
+    const tarefasProximas = tarefas.filter(function(tarefa) {
+        if (tarefa.prazo === "") {
+            return false;
+        }
+
+        const prazo = new Date(tarefa.prazo + "T00:00:00");
+
+        return prazo >= hoje && prazo <= limite;
+    });
+    if (tarefasProximas.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "Nenhuma tarefa próxima do vencimento.";
+        listaAtrasadas.appendChild(item);
+        return;
+    }
+
+    tarefasProximas.forEach(function(tarefa) {
+        const item = document.createElement("li");
+
+        const dataFormatada = new Date(tarefa.prazo + "T00:00:00")
+            .toLocaleDateString("pt-BR");
+
+        item.textContent = `${tarefa.descricao} - Vence em ${dataFormatada}`;
+
+        listaProximosPrazos.appendChild(item);
+    });
+}
+
+function atualizarAltaPrioridade() {
+    listaAltaPrioridade.innerHTML = "";
+
+    const tarefasPrioritarias = tarefas.filter(function(tarefa) {
+        return tarefa.prioridade === "alta";
+    });
+
+    if (tarefasPrioritarias.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "Nenhuma tarefa prioritária";
+        listaAtrasadas.appendChild(item);
+        return;
+    }
+
+    tarefasPrioritarias.forEach(function(tarefa) {
+        const item = document.createElement("li");
+        item.textContent = tarefa.descricao;
+
+        listaAltaPrioridade.appendChild(item);
+    });
+}
+
 function atualizarLista() {
 
     listaTarefas.innerHTML = "";
     atualizarResumo();
 
     ordenarTarefas();
+    const estaNoInicio = filtroSelecionado === "inicio";
+        const titulos = {
+        inicio: "Início",
+        todas: "Minhas tarefas",
+        concluidas: "Tarefas concluídas",
+        excluidas: "Lixeira",
+        geral: "Geral",
+        estudos: "Estudos",
+        projetos: "Projetos",
+        pessoal: "Pessoal"
+    };
+
+    tituloPagina.textContent = titulos[filtroSelecionado];
+
+    descricaoPagina.textContent = estaNoInicio
+    ? "Acompanhe suas tarefas e organize seu dia."
+    : "Organize suas atividades e mantenha o foco.";
+
+    painelInicio.style.display = estaNoInicio ? "block" : "none";
+    secaoResumo.style.display = estaNoInicio ? "flex" : "none";
+    secaoListaTarefas.style.display = estaNoInicio ? "none" : "block";
+
+    secaoNovaTarefa.style.display =
+        filtroSelecionado === "todas" ||
+        filtroSelecionado === "geral" ||
+        filtroSelecionado === "estudos" ||
+        filtroSelecionado === "projetos" ||
+        filtroSelecionado === "pessoal"
+            ? "block"
+            : "none";
+
+    if (estaNoInicio) {
+        atualizarTarefasAtrasadas();
+        atualizarProximosPrazos();
+        atualizarAltaPrioridade();
+        return;
+    }
 
     let tarefasExibidas;
 

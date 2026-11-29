@@ -332,3 +332,46 @@ header h1 {
 .lista-tarefas li button.botao-restaurar:hover {
     background-color: #15803d;
 }
+
+/* Painel inicial */
+#painelInicio {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+#painelInicio .card {
+    padding: 25px;
+}
+
+#painelInicio .card h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+#painelInicio ul {
+    list-style: none;
+}
+
+#painelInicio li {
+    background-color: #334155;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Destaques do Dashboard */
+
+.painel-atrasadas {
+    border-top: 4px solid #ef4444;
+}
+
+.painel-proximos {
+    border-top: 4px solid #eab308;
+}
+
+.painel-prioridade {
+    border-top: 4px solid #8b5cf6;
+}

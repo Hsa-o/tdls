@@ -19,7 +19,7 @@
             <nav>
                 <ul>
                     <li>
-                        <button class="navegacao ativo" data-filtro="todas">
+                        <button class="navegacao ativo" data-filtro="inicio">
                             Início
                         </button>
                     </li>
@@ -68,10 +68,10 @@
         </aside>
         <main class="content">
 
-            <header>
-                <h1>Minhas tarefas</h1>
-                <p>Organize seu dia e mantenha o foco.</p>
-            </header>
+        <header>
+            <h1 id="tituloPagina">Início</h1>
+            <p id="descricaoPagina">Acompanhe suas tarefas e organize seu dia.</p>
+        </header>
 
             <section class="resumo">
 
@@ -89,6 +89,25 @@
                     <h3>Pendentes</h3>
                     <p id="tarefasPendentes">0</p>
                 </div>
+
+            </section>
+            
+            <section id="painelInicio">
+
+                <section class="card painel-atrasadas">
+                    <h2>Tarefas atrasadas</h2>
+                    <ul id="listaAtrasadas"></ul>
+                </section>
+
+                <section class="card painel-proximos">
+                    <h2>Próximos prazos</h2>
+                    <ul id="listaProximosPrazos"></ul>
+                </section>
+
+                <section class="card painel-prioridade">
+                    <h2>Alta prioridade</h2>
+                    <ul id="listaAltaPrioridade"></ul>
+                </section>
 
             </section>
 
