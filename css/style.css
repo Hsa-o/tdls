@@ -376,3 +376,13 @@ header h1 {
     border-top: 4px solid #8b5cf6;
 }
 
+/* Estado inicial do Dashboard */
+#painelInicio {
+    display: none;
+}
+
+.resumo,
+.nova-tarefa,
+.lista-tarefas {
+    display: none;
+}
