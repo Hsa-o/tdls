@@ -36,31 +36,14 @@
                         </button>
                     </li>
 
-                    <li>
-                        <button class="navegacao" data-filtro="geral">
-                            Geral
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="navegacao" data-filtro="estudos">
-                            Estudos
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="navegacao" data-filtro="projetos">
-                            Projetos
-                        </button>
-                    </li>
-
-                    <li>
-                        <button class="navegacao" data-filtro="pessoal">
-                            Pessoal
-                        </button>
-                    </li>
+                    <div id="listaCategorias"></div>
                     <li>
                         <button class="navegacao" data-filtro="excluidas">Lixeira</button>
+                    </li>
+                    <li>
+                        <button class="navegacao botao-acao" id="botaoNovaTarefa">
+                            + Nova tarefa
+                        </button>
                     </li>
                 </ul>
             </nav>
@@ -111,37 +94,6 @@
 
             </section>
 
-            <section class="nova-tarefa">
-                <h2>Adicionar tarefa</h2>
-
-                <input
-                    type="text"
-                    id="entradaTarefa"
-                    placeholder="O que você precisa fazer?"
-                >
-
-                <select id="prioridadeTarefa">
-                    <option value="alta">Alta prioridade</option>
-                    <option value="media" selected>Média prioridade</option>
-                    <option value="baixa">Baixa prioridade</option>
-                </select>
-
-                <select id="categoriaTarefa">
-                    <option value="geral" selected>Geral</option>
-                    <option value="estudos">Estudos</option>
-                    <option value="projetos">Projetos</option>
-                    <option value="pessoal">Pessoal</option>
-                </select>
-
-                <input
-                    type="date"
-                    id="prazoTarefa"
-                >
-
-                <button id="botaoAdicionar">Adicionar</button>
-            </section>
-
-
             <section class="lista-tarefas">
 
                 <h2>Minha lista</h2>
@@ -150,12 +102,50 @@
 
             </section>
 
+            <!-- Modal de nova tarefa -->
+            <div id="modalNovaTarefa" class="modal">
+
+                <div class="modal-conteudo">
+
+                    <h2>Nova tarefa</h2>
+
+                    <label for="entradaTarefa">Qual atividade?</label>
+                    <input
+                        type="text"
+                        id="entradaTarefa"
+                        placeholder="O que você precisa fazer?"
+                    >
+
+                    <label for="prioridadeTarefa">Prioridade</label>
+                    <select id="prioridadeTarefa">
+                        <option value="alta">Alta</option>
+                        <option value="media" selected>Média</option>
+                        <option value="baixa">Baixa</option>
+                    </select>
+
+                    <label for="categoriaTarefa">Categoria</label>
+                    <select id="categoriaTarefa">
+                    </select>
+
+                    <label for="prazoTarefa">Prazo</label>
+                    <input type="date" id="prazoTarefa">
+
+                    <div class="modal-botoes">
+                        <button id="botaoCancelar">Cancelar</button>
+                        <button id="botaoAdicionar">Adicionar tarefa</button>
+                    </div>
+
+                </div>
+
+            </div>
+
         </main>
 
     </div>
 
     <script src="js/armazenamento.js"></script>
     <script src="js/tarefas.js"></script>
+    <script src="js/categorias.js"></script>
     <script src="js/app.js"></script>
     
 </body>

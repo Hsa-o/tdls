@@ -1,5 +1,8 @@
 const entradaTarefa = document.getElementById("entradaTarefa");
 const botaoAdicionar = document.getElementById("botaoAdicionar");
+const botaoNovaTarefa = document.getElementById("botaoNovaTarefa");
+const modalNovaTarefa = document.getElementById("modalNovaTarefa");
+const botaoCancelar = document.getElementById("botaoCancelar");
 const listaTarefas = document.getElementById("listaTarefas");
 const prioridadeTarefa = document.getElementById("prioridadeTarefa");
 const categoriaTarefa = document.getElementById("categoriaTarefa");
@@ -7,10 +10,9 @@ const prazoTarefa = document.getElementById("prazoTarefa");
 const totalTarefas = document.getElementById("totalTarefas");
 const contadorTarefasConcluidas = document.getElementById("tarefasConcluidas");
 const tarefasPendentes = document.getElementById("tarefasPendentes");
-const botoesNavegacao = document.querySelectorAll(".navegacao");
+const botoesNavegacao = document.querySelectorAll(".navegacao[data-filtro]");
 const painelInicio = document.getElementById("painelInicio");
 const secaoResumo = document.querySelector(".resumo");
-const secaoNovaTarefa = document.querySelector(".nova-tarefa");
 const secaoListaTarefas = document.querySelector(".lista-tarefas");
 const tituloPagina = document.getElementById("tituloPagina");
 const descricaoPagina = document.getElementById("descricaoPagina");
@@ -19,6 +21,16 @@ const listaProximosPrazos = document.getElementById("listaProximosPrazos");
 const listaAltaPrioridade = document.getElementById("listaAltaPrioridade");
 
 let filtroSelecionado = "inicio";
+
+// Abrir modal
+botaoNovaTarefa.addEventListener("click", function() {
+    modalNovaTarefa.style.display = "flex";
+});
+
+// Fechar modal
+botaoCancelar.addEventListener("click", function() {
+    modalNovaTarefa.style.display = "none";
+});
 
 function atualizarResumo() {
     const total = tarefas.length + tarefasConcluidas.length;
@@ -152,15 +164,6 @@ function atualizarLista() {
     painelInicio.style.display = estaNoInicio ? "block" : "none";
     secaoResumo.style.display = estaNoInicio ? "flex" : "none";
     secaoListaTarefas.style.display = estaNoInicio ? "none" : "block";
-
-    secaoNovaTarefa.style.display =
-        filtroSelecionado === "todas" ||
-        filtroSelecionado === "geral" ||
-        filtroSelecionado === "estudos" ||
-        filtroSelecionado === "projetos" ||
-        filtroSelecionado === "pessoal"
-            ? "block"
-            : "none";
 
     if (estaNoInicio) {
         atualizarTarefasAtrasadas();
@@ -350,16 +353,20 @@ botaoAdicionar.addEventListener("click", function() {
     const sucesso = adicionarTarefa(descricao, prioridade, categoria, prazo);
 
     if (sucesso) {
+        modalNovaTarefa.style.display = "none";
+
+        filtroSelecionado = "todas";
+
+        botoesNavegacao.forEach(function(botao) {
+            botao.classList.remove("ativo");
+        });
+
+        document.querySelector('[data-filtro="todas"]').classList.add("ativo");
 
         atualizarLista();
 
         entradaTarefa.value = "";
         prazoTarefa.value = "";
-
-    } else {
-
-        alert("Digite uma tarefa válida!");
-
     }
 
 });
@@ -367,6 +374,8 @@ botaoAdicionar.addEventListener("click", function() {
 carregarTarefas();
 limparTarefasConcluidas();
 limparTarefasExcluidas();
+
+atualizarMenuCategorias();
 atualizarLista();
 
 botoesNavegacao.forEach(function(botao) {
@@ -375,7 +384,7 @@ botoesNavegacao.forEach(function(botao) {
 
         filtroSelecionado = botao.dataset.filtro;
 
-        botoesNavegacao.forEach(function(botao) {
+        document.querySelectorAll(".navegacao[data-filtro]").forEach(function(botao) {
             botao.classList.remove("ativo");
         });
 
