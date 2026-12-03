@@ -310,11 +310,19 @@ function atualizarLista() {
 
         categoria.textContent = tarefa.categoria;
 
+        
         const prazo = document.createElement("span");
 
         if (tarefa.prazo !== "") {
 
-            const data = new Date(tarefa.prazo + "T12:00:00");
+            const data = new Date(tarefa.prazo + "T00:00:00");
+
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+
+            const diferenca = Math.round(
+                (data - hoje) / (1000 * 60 * 60 * 24)
+            );
 
             const dataFormatada = data.toLocaleDateString("pt-BR", {
                 day: "2-digit",
@@ -322,9 +330,25 @@ function atualizarLista() {
                 year: "numeric"
             });
 
-            prazo.textContent = `Até ${dataFormatada}`;
             prazo.className = "prazo-tarefa";
+
+            if (diferenca < 0) {
+                prazo.textContent = `Atrasada • ${dataFormatada}`;
+                prazo.classList.add("prazo-atrasado");
+
+            } else if (diferenca === 0) {
+                prazo.textContent = `Vence hoje • ${dataFormatada}`;
+                prazo.classList.add("prazo-hoje");
+
+            } else if (diferenca <= 3) {
+                prazo.textContent = `Próxima • ${dataFormatada}`;
+                prazo.classList.add("prazo-proximo");
+
+            } else {
+                prazo.textContent = `Até ${dataFormatada}`;
+            }
         }
+
 
         // Checkbox para concluir
         const checkbox = document.createElement("input");
@@ -463,6 +487,3 @@ botoesNavegacao.forEach(function(botao) {
     });
 
 });
-
-
-

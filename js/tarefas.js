@@ -60,20 +60,13 @@ function excluirTarefa(indice) {
 }
 
 
+
 function ordenarTarefas() {
     const ordem = { alta: 1, media: 2, baixa: 3 };
 
     tarefas.sort(function(a, b) {
 
-        // Primeiro: ordenar pela prioridade
-        const diferencaPrioridade =
-            ordem[a.prioridade] - ordem[b.prioridade];
-
-        if (diferencaPrioridade !== 0) {
-            return diferencaPrioridade;
-        }
-
-        // Segundo: tarefas com prazo definido vêm primeiro
+        // Primeiro: tarefas com prazo definido vêm primeiro
         if (a.prazo === "" && b.prazo !== "") {
             return 1;
         }
@@ -82,10 +75,16 @@ function ordenarTarefas() {
             return -1;
         }
 
-        // Se ambas tiverem prazo, ordenar pela data
-        return a.prazo.localeCompare(b.prazo);
+        // Segundo: ordenar pela data mais próxima
+        if (a.prazo !== b.prazo) {
+            return a.prazo.localeCompare(b.prazo);
+        }
+
+        // Terceiro: em caso de empate, ordenar pela prioridade
+        return ordem[a.prioridade] - ordem[b.prioridade];
     });
 }
+
 
 function limparTarefasConcluidas() {
     const agora = new Date();
