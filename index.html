@@ -15,46 +15,78 @@
 
         <aside class="sidebar">
 
-            <h2>Meu Organizador</h2>
+            <div class="sidebar-cabecalho">
+                <h2>Meu Organizador</h2>
 
-            <nav>
-                <ul>
-                    <li>
-                        <button class="navegacao ativo" data-filtro="inicio">
-                            Início
-                        </button>
-                    </li>
+                <button id="botaoSidebar" title="Recolher menu">
+                    ☰
+                </button>
+            </div>
 
-                    <li>
-                        <button class="navegacao" data-filtro="todas">
-                            Minhas tarefas
-                        </button>
-                    </li>
 
-                    <li>
-                        <button class="navegacao" data-filtro="concluidas">
-                            Concluídas
-                        </button>
-                    </li>
+        <nav>
+            <ul>
+                <li>
+                    <button class="navegacao ativo" data-filtro="inicio">
+                        <img src="assets/imagens/inicio.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Início</span>
+                    </button>
+                </li>
 
-                    <div id="listaCategorias"></div>
-                    <li>
-                        <button class="navegacao" data-filtro="excluidas">Lixeira</button>
-                    </li>
+                <li>
+                    <button class="navegacao" data-filtro="todas">
+                        <img src="assets/imagens/tarefas.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Minhas tarefas</span>
+                    </button>
+                </li>
 
-                    <li>
-                        <button class="navegacao" data-filtro="gerenciar">
-                            Gerenciar categorias
-                        </button>
-                    </li>
+                <li>
+                    <button class="navegacao" data-filtro="concluidas">
+                        <img src="assets/imagens/concluidas.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Concluídas</span>
+                    </button>
+                </li>
+            </ul>
 
-                    <li>
-                        <button class="navegacao botao-acao" id="botaoNovaTarefa">
-                            + Nova tarefa
-                        </button>
-                    </li>
-                </ul>
-            </nav>
+            <div class="grupo-categorias">
+                <button type="button" id="botaoCategorias">
+                    <span>Minhas categorias</span>
+                    <span id="setaCategorias">⌄</span>
+                </button>
+
+                <ul id="listaCategorias"></ul>
+            </div>
+
+            <ul>
+                <li>
+                    <button class="navegacao" data-filtro="excluidas">
+                        <img src="assets/imagens/tarefas_excluidas.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Lixeira</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="navegacao" data-filtro="gerenciar">
+                        <img src="assets/imagens/categorias.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Gerenciar categorias</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="navegacao botao-acao" id="botaoNovaTarefa">
+                        <img src="assets/imagens/adicionar.png"
+                            class="icone-navegacao" alt="">
+                        <span class="texto-navegacao">Nova tarefa</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
 
         </aside>
         <main class="content">

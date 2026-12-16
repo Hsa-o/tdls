@@ -27,6 +27,10 @@ const corNovaCategoria = document.getElementById("corNovaCategoria");
 const botaoSalvarCategoria = document.getElementById("botaoSalvarCategoria");
 const botaoCancelarCategoria = document.getElementById("botaoCancelarCategoria");
 const ordenarPor = document.getElementById("ordenarPor");
+const botaoCategorias = document.getElementById("botaoCategorias");
+const setaCategorias = document.getElementById("setaCategorias");
+const botaoSidebar = document.getElementById("botaoSidebar");
+const sidebar = document.querySelector(".sidebar");
 
 let filtroSelecionado = "inicio";
 
@@ -491,4 +495,22 @@ botoesNavegacao.forEach(function(botao) {
 
 ordenarPor.addEventListener("change", function() {
     atualizarLista();
+});
+
+botaoCategorias.addEventListener("click", function() {
+
+    const listaCategorias = document.getElementById("listaCategorias");
+
+    listaCategorias.hidden = !listaCategorias.hidden;
+
+    if (listaCategorias.hidden) {
+        setaCategorias.textContent = "›";
+    } else {
+        setaCategorias.textContent = "⌄";
+    }
+
+});
+
+botaoSidebar.addEventListener("click", function() {
+    sidebar.classList.toggle("recolhida");
 });

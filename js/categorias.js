@@ -93,8 +93,21 @@ function atualizarMenuCategorias() {
         const botao = document.createElement("button");
 
         botao.classList.add("navegacao");
-        botao.textContent = categoria.nome;
         botao.dataset.filtro = categoria.nome;
+
+        // Indicador da cor da categoria
+        const indicador = document.createElement("span");
+        indicador.classList.add("indicador-categoria");
+        indicador.style.backgroundColor = categoria.cor;
+
+        // Nome da categoria
+        const nome = document.createElement("span");
+        nome.classList.add("texto-navegacao");
+        nome.textContent = categoria.nome;
+
+        // Adiciona os elementos ao botão
+        botao.appendChild(indicador);
+        botao.appendChild(nome);
 
         botao.addEventListener("click", function() {
             filtroSelecionado = categoria.nome;

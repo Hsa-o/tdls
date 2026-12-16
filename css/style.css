@@ -697,3 +697,157 @@ header h1 {
     color: #f1f5f9;
     cursor: pointer;
 }
+
+/* Cabeçalho da sidebar */
+.sidebar-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#botaoSidebar {
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Ícones da navegação */
+.icone-navegacao {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Alinhamento dos botões */
+.sidebar .navegacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+}
+
+.texto-navegacao {
+    white-space: nowrap;
+}
+
+/* Cabeçalho da sidebar */
+.sidebar-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#botaoSidebar {
+    background-color: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Ícones da navegação */
+.icone-navegacao {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Alinhamento dos botões */
+.sidebar .navegacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+}
+
+.texto-navegacao {
+    white-space: nowrap;
+}
+
+
+/* Grupo de categorias da sidebar */
+.grupo-categorias {
+    margin: 20px 0;
+}
+
+/* Cabeçalho Minhas categorias */
+#botaoCategorias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#botaoCategorias:hover {
+    background-color: #1e293b;
+    color: white;
+}
+
+/* Lista de categorias */
+#listaCategorias {
+    margin-top: 8px;
+}
+
+/* Seta do cabeçalho */
+#setaCategorias {
+    font-size: 16px;
+}
+
+.indicador-categoria {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Transição da sidebar */
+.sidebar {
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* Sidebar recolhida */
+.sidebar.recolhida {
+    width: 80px;
+    padding: 30px 12px;
+}
+
+/* Esconde os textos */
+.sidebar.recolhida .texto-navegacao,
+.sidebar.recolhida .sidebar-cabecalho h2,
+.sidebar.recolhida #botaoCategorias {
+    display: none;
+}
+
+/* Centraliza os ícones */
+.sidebar.recolhida .navegacao {
+    justify-content: center;
+    padding: 14px 8px;
+}
+
+/* Centraliza o botão do cabeçalho */
+.sidebar.recolhida .sidebar-cabecalho {
+    justify-content: center;
+}
