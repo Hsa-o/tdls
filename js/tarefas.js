@@ -25,6 +25,30 @@ function adicionarTarefa(descricao, prioridade, categoria, prazo) {
     return true;
 }
 
+
+function editarTarefa(indice, descricao, prioridade, categoria, prazo, estaConcluida) {
+
+    if (descricao.trim() === "") {
+        return false;
+    }
+
+    const lista = estaConcluida ? tarefasConcluidas : tarefas;
+
+    if (!lista[indice]) {
+        return false;
+    }
+
+    lista[indice].descricao = descricao;
+    lista[indice].prioridade = prioridade;
+    lista[indice].categoria = categoria;
+    lista[indice].prazo = prazo;
+
+    salvarTarefas();
+
+    return true;
+}
+
+
 function concluirTarefa(indice) {
     const tarefa = tarefas[indice];
     tarefa.concluida = true;
@@ -59,8 +83,6 @@ function excluirTarefa(indice) {
 
     salvarTarefas();
 }
-
-
 
 function ordenarTarefas(criterio) {
 

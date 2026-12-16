@@ -31,8 +31,10 @@ const botaoCategorias = document.getElementById("botaoCategorias");
 const setaCategorias = document.getElementById("setaCategorias");
 const botaoSidebar = document.getElementById("botaoSidebar");
 const sidebar = document.querySelector(".sidebar");
+const tituloModalTarefa = document.getElementById("tituloModalTarefa");
 
 let filtroSelecionado = "inicio";
+let indiceTarefaEmEdicao = null;
 
 botaoCancelarCategoria.addEventListener("click", function() {
     formNovaCategoria.style.display = "none";
@@ -80,12 +82,20 @@ botaoMostrarCategoria.addEventListener("click", function() {
 
 // Abrir modal
 botaoNovaTarefa.addEventListener("click", function() {
+
+    prepararNovaTarefa();
+
     modalNovaTarefa.style.display = "flex";
+
 });
 
 // Fechar modal
 botaoCancelar.addEventListener("click", function() {
+
     modalNovaTarefa.style.display = "none";
+
+    prepararNovaTarefa();
+
 });
 
 function atualizarResumo() {
@@ -191,6 +201,37 @@ function atualizarAltaPrioridade() {
 
         listaAltaPrioridade.appendChild(item);
     });
+}
+
+function abrirEdicaoTarefa(indice, estaConcluida) {
+
+    const lista = estaConcluida ? tarefasConcluidas : tarefas;
+    const tarefa = lista[indice];
+
+    indiceTarefaEmEdicao = indice;
+
+    entradaTarefa.value = tarefa.descricao;
+    prioridadeTarefa.value = tarefa.prioridade;
+    categoriaTarefa.value = tarefa.categoria;
+    prazoTarefa.value = tarefa.prazo;
+
+    tituloModalTarefa.textContent = "Editar tarefa";
+    botaoAdicionar.textContent = "Salvar alterações";
+
+    modalNovaTarefa.style.display = "flex";
+}
+
+function prepararNovaTarefa() {
+
+    indiceTarefaEmEdicao = null;
+
+    tituloModalTarefa.textContent = "Nova tarefa";
+    botaoAdicionar.textContent = "Adicionar tarefa";
+
+    entradaTarefa.value = "";
+    prioridadeTarefa.value = "media";
+    prazoTarefa.value = "";
+
 }
 
 function atualizarLista() {
@@ -371,6 +412,16 @@ function atualizarLista() {
             atualizarLista();
         });
 
+        // Botão para editar
+        const botaoEditar = document.createElement("button");
+
+        botaoEditar.textContent = "✏️";
+        botaoEditar.className = "botao-editar";
+
+        botaoEditar.addEventListener("click", function() {
+            abrirEdicaoTarefa(indice, estaConcluida);
+        });
+
         // Botão para excluir
         const botaoExcluir = document.createElement("button");
 
@@ -426,6 +477,7 @@ function atualizarLista() {
             elementoLista.appendChild(botaoRestaurar);
             elementoLista.appendChild(botaoExcluirDefinitivamente);
         } else {
+            elementoLista.appendChild(botaoEditar);
             elementoLista.appendChild(botaoExcluir);
         }
 
@@ -439,30 +491,62 @@ function atualizarLista() {
 botaoAdicionar.addEventListener("click", function() {
 
     const descricao = entradaTarefa.value;
-
     const prioridade = prioridadeTarefa.value;
-
     const categoria = categoriaTarefa.value;
-
     const prazo = prazoTarefa.value;
 
-    const sucesso = adicionarTarefa(descricao, prioridade, categoria, prazo);
+    const estavaEditando = indiceTarefaEmEdicao !== null;
+
+    let sucesso;
+
+    if (estavaEditando) {
+
+        sucesso = editarTarefa(
+            indiceTarefaEmEdicao,
+            descricao,
+            prioridade,
+            categoria,
+            prazo,
+            filtroSelecionado === "concluidas"
+        );
+
+    } else {
+
+        sucesso = adicionarTarefa(
+            descricao,
+            prioridade,
+            categoria,
+            prazo
+        );
+
+    }
 
     if (sucesso) {
+
         modalNovaTarefa.style.display = "none";
 
-        filtroSelecionado = "todas";
+        if (!estavaEditando) {
 
-        botoesNavegacao.forEach(function(botao) {
-            botao.classList.remove("ativo");
-        });
+            filtroSelecionado = "todas";
 
-        document.querySelector('[data-filtro="todas"]').classList.add("ativo");
+            botoesNavegacao.forEach(function(botao) {
+                botao.classList.remove("ativo");
+            });
 
-        atualizarLista();
+            document.querySelector('[data-filtro="todas"]').classList.add("ativo");
+
+        }
+
+        indiceTarefaEmEdicao = null;
+
+        tituloModalTarefa.textContent = "Nova tarefa";
+        botaoAdicionar.textContent = "Adicionar tarefa";
 
         entradaTarefa.value = "";
         prazoTarefa.value = "";
+
+        atualizarLista();
+
     }
 
 });

@@ -851,3 +851,29 @@ header h1 {
 .sidebar.recolhida .sidebar-cabecalho {
     justify-content: center;
 }
+
+.botao-editar {
+    background-color: #1adc30;
+    color: #cbd5e1;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.botao-editar:hover {
+    background-color: #475569;
+    color: white;
+}
+
+.lista-tarefas li button.botao-editar {
+    background-color: #475569;
+    color: #cbd5e1;
+}
+
+.lista-tarefas li button.botao-editar:hover {
+    background-color: #64748b;
+    color: white;
+}
