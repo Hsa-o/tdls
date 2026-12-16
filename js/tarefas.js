@@ -14,7 +14,8 @@ function adicionarTarefa(descricao, prioridade, categoria, prazo) {
         concluida: false,
         prioridade: prioridade,
         categoria: categoria,
-        prazo: prazo
+        prazo: prazo,
+        dataCriacao: new Date().toISOString()
 
     };
 
@@ -61,27 +62,61 @@ function excluirTarefa(indice) {
 
 
 
-function ordenarTarefas() {
-    const ordem = { alta: 1, media: 2, baixa: 3 };
+function ordenarTarefas(criterio) {
+
+    const ordemPrioridade = {
+        alta: 1,
+        media: 2,
+        baixa: 3
+    };
 
     tarefas.sort(function(a, b) {
 
-        // Primeiro: tarefas com prazo definido vêm primeiro
-        if (a.prazo === "" && b.prazo !== "") {
-            return 1;
+        // Ordenação por prioridade
+        if (criterio === "prioridade") {
+
+            return ordemPrioridade[a.prioridade] -
+                   ordemPrioridade[b.prioridade];
         }
 
-        if (a.prazo !== "" && b.prazo === "") {
-            return -1;
+        // Ordenação por data de criação
+        if (criterio === "criacao") {
+
+            const dataA = a.dataCriacao || "";
+            const dataB = b.dataCriacao || "";
+
+            // Tarefas sem data de criação ficam no final
+            if (dataA === "" && dataB !== "") return 1;
+            if (dataA !== "" && dataB === "") return -1;
+
+            // Mais recentes primeiro
+            if (dataA !== dataB) {
+                return dataB.localeCompare(dataA);
+            }
+
+            // Desempate pela prioridade
+            return ordemPrioridade[a.prioridade] -
+                   ordemPrioridade[b.prioridade];
         }
 
-        // Segundo: ordenar pela data mais próxima
-        if (a.prazo !== b.prazo) {
-            return a.prazo.localeCompare(b.prazo);
+        // Ordenação por prazo (padrão)
+        if (criterio === "prazo") {
+
+            // Tarefas sem prazo ficam no final
+            if (a.prazo === "" && b.prazo !== "") return 1;
+            if (a.prazo !== "" && b.prazo === "") return -1;
+
+            // Prazo mais próximo primeiro
+            if (a.prazo !== b.prazo) {
+                return a.prazo.localeCompare(b.prazo);
+            }
+
+            // Desempate pela prioridade
+            return ordemPrioridade[a.prioridade] -
+                   ordemPrioridade[b.prioridade];
         }
 
-        // Terceiro: em caso de empate, ordenar pela prioridade
-        return ordem[a.prioridade] - ordem[b.prioridade];
+        return 0;
     });
 }
 

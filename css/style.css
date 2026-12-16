@@ -670,3 +670,30 @@ header h1 {
     background-color: #164e63;
     color: #a5f3fc;
 }
+
+.cabecalho-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cabecalho-lista h2 {
+    margin: 0;
+}
+
+.ordenacao-tarefas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ordenacao-tarefas select {
+    padding: 8px 12px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background-color: #1e293b;
+    color: #f1f5f9;
+    cursor: pointer;
+}

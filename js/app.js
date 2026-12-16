@@ -26,6 +26,7 @@ const nomeNovaCategoria = document.getElementById("nomeNovaCategoria");
 const corNovaCategoria = document.getElementById("corNovaCategoria");
 const botaoSalvarCategoria = document.getElementById("botaoSalvarCategoria");
 const botaoCancelarCategoria = document.getElementById("botaoCancelarCategoria");
+const ordenarPor = document.getElementById("ordenarPor");
 
 let filtroSelecionado = "inicio";
 
@@ -193,7 +194,7 @@ function atualizarLista() {
     listaTarefas.innerHTML = "";
     atualizarResumo();
 
-    ordenarTarefas();
+    ordenarTarefas(ordenarPor.value);
 
     const estaNoInicio = filtroSelecionado === "inicio";
     const estaGerenciandoCategorias = filtroSelecionado === "gerenciar";
@@ -486,4 +487,8 @@ botoesNavegacao.forEach(function(botao) {
 
     });
 
+});
+
+ordenarPor.addEventListener("change", function() {
+    atualizarLista();
 });

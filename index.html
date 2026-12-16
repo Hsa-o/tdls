@@ -6,9 +6,10 @@
     <title>To do List</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="assets/imagens/besthutaopng.png" type="image/x-icon">
+    
 </head>
 <body>
-    <h1>Lista de coisas</h1>
 
     <div class="container">
 
@@ -132,7 +133,19 @@
 
             <section class="lista-tarefas">
 
-                <h2>Minha lista</h2>
+                <div class="cabecalho-lista">
+                    <h2>Atividades</h2>
+
+                    <div class="ordenacao-tarefas">
+                        <label for="ordenarPor">Ordenar por:</label>
+
+                        <select id="ordenarPor">
+                            <option value="prazo">Prazo</option>
+                            <option value="prioridade">Prioridade</option>
+                            <option value="criacao">Data de criação</option>
+                        </select>
+                    </div>
+                </div>
 
                 <ul id="listaTarefas"></ul>
 
